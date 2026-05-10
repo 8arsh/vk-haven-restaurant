@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VK HAVEN — Pure Veg Indian Café & Restaurant</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Poppins:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #fdf6ec;
+  --cream-dark: #f5e8d0;
+  --cream-deep: #ede0c4;
+  --saffron: #e8821a;
+  --saffron-light: #f5a93b;
+  --saffron-pale: #fde8c3;
+  --orange: #d4600a;
+  --maroon: #7c1d1d;
+  --maroon-deep: #5a1212;
+  --maroon-light: #a02828;
+  --brown: #3d2008;
+  --brown-mid: #5c3010;
+  --brown-light: #8b5e3c;
+  --gold: #c9902a;
+  --gold-light: #e8c068;
+  --gold-pale: #f5e0a0;
+  --text-dark: #2a1205;
+  --text-mid: #5c3010;
+  --text-light: #8b6040;
+  --white: #ffffff;
+  --shadow-warm: 0 8px 40px rgba(60,20,0,0.15);
+  --shadow-gold: 0 4px 24px rgba(201,144,42,0.25);
+  --radius: 16px;
+  --radius-sm: 8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+/* ── ORNAMENT SVGs as backgrounds ── */
+.mandala-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Ccircle cx='60' cy='60' r='55' fill='none' stroke='%23c9902a' stroke-width='0.4' stroke-dasharray='4,6'/%3E%3Ccircle cx='60' cy='60' r='42' fill='none' stroke='%23c9902a' stroke-width='0.3' stroke-dasharray='2,8'/%3E%3Ccircle cx='60' cy='60' r='28' fill='none' stroke='%23c9902a' stroke-width='0.4' stroke-dasharray='3,5'/%3E%3Cpath d='M60 5 L63 57 L60 115 L57 57 Z' fill='%23c9902a' opacity='0.15'/%3E%3Cpath d='M5 60 L57 63 L115 60 L57 57 Z' fill='%23c9902a' opacity='0.15'/%3E%3Cpath d='M60 5 L65 40 L115 60 L65 80 L60 115 L55 80 L5 60 L55 40 Z' fill='none' stroke='%23c9902a' stroke-width='0.3' opacity='0.4'/%3E%3C/svg%3E");
+  background-size: 120px 120px;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5%;
+  height: 72px;
+  background: rgba(253,246,236,0.94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(201,144,42,0.2);
+  transition: box-shadow 0.3s;
+}
+nav.scrolled { box-shadow: 0 4px 24px rgba(60,20,0,0.12); }
+
+.nav-brand {
+  display: flex; align-items: center; gap: 10px; text-decoration: none;
+}
+.nav-brand-icon {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--maroon), var(--maroon-light));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; color: var(--gold-light);
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,144,42,0.15);
+}
+.nav-brand-text { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.35rem; color: var(--maroon); letter-spacing: 1px; }
+.nav-brand-sub { font-size: 0.62rem; color: var(--text-light); letter-spacing: 2px; text-transform: uppercase; display: block; margin-top: -4px; }
+
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a {
+  text-decoration: none; color: var(--text-mid);
+  font-size: 0.82rem; font-weight: 500; letter-spacing: 0.5px;
+  position: relative; transition: color 0.25s; text-transform: uppercase;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -3px; left: 0;
+  width: 0; height: 1.5px; background: var(--saffron); transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--saffron); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  padding: 9px 22px; border-radius: 40px;
+  background: var(--maroon); color: var(--gold-light);
+  font-size: 0.8rem; font-weight: 600; text-decoration: none;
+  border: 1px solid var(--gold); letter-spacing: 0.5px;
+  transition: background 0.25s, transform 0.2s, box-shadow 0.2s;
+}
+.nav-cta:hover { background: var(--maroon-deep); transform: translateY(-2px); box-shadow: var(--shadow-gold); }
+
+.nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+.nav-toggle span { display: block; width: 24px; height: 2px; background: var(--maroon); border-radius: 2px; transition: 0.3s; }
+
+.mobile-menu {
+  display: none; position: fixed; top: 72px; left: 0; right: 0; z-index: 199;
+  background: var(--cream); border-bottom: 2px solid var(--gold);
+  padding: 20px 5% 28px; flex-direction: column; gap: 16px;
+  box-shadow: var(--shadow-warm);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a { text-decoration: none; color: var(--text-mid); font-size: 0.95rem; font-weight: 500; padding: 8px 0; border-bottom: 1px solid var(--cream-deep); }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  background: var(--maroon-deep);
+  position: relative; overflow: hidden;
+  display: flex; align-items: center;
+  padding: 100px 5% 60px;
+}
+
+.hero-pattern {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 70% 50%, rgba(232,130,26,0.18) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 80% at 10% 70%, rgba(124,29,29,0.6) 0%, transparent 55%),
+    linear-gradient(160deg, #3a0f0f 0%, #5a1212 30%, #7c1d1d 65%, #4a0e0e 100%);
+}
+
+.hero-ornament {
+  position: absolute; right: -60px; top: 50%; transform: translateY(-50%);
+  width: 580px; height: 580px; opacity: 0.08;
+  background: conic-gradient(from 0deg, transparent 0deg 30deg, rgba(232,130,26,1) 30deg 32deg, transparent 32deg 60deg, rgba(232,130,26,1) 60deg 62deg, transparent 62deg 360deg);
+  border-radius: 50%;
+  animation: spin-slow 40s linear infinite;
+}
+.hero-ornament-2 {
+  position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+  width: 440px; height: 440px; opacity: 0.05;
+  border: 2px solid var(--gold-light);
+  border-radius: 50%;
+  animation: spin-slow 30s linear infinite reverse;
+}
+@keyframes spin-slow { from { transform: translateY(-50%) rotate(0deg); } to { transform: translateY(-50%) rotate(360deg); } }
+
+.hero-paisley {
+  position: absolute; font-size: 8rem; opacity: 0.04;
+  color: var(--gold-light); pointer-events: none;
+}
+.hp1 { top: 5%; left: 2%; transform: rotate(-30deg); font-size: 5rem; }
+.hp2 { bottom: 10%; right: 35%; transform: rotate(45deg); }
+.hp3 { top: 50%; left: -1%; font-size: 6rem; opacity: 0.03; }
+
+.hero-content { position: relative; z-index: 2; max-width: 620px; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 7px 18px; border-radius: 40px;
+  background: rgba(232,130,26,0.15);
+  border: 1px solid rgba(232,130,26,0.4);
+  color: var(--saffron-light); font-size: 0.78rem;
+  letter-spacing: 2px; text-transform: uppercase; font-weight: 500;
+  margin-bottom: 24px;
+  animation: fadeUp 0.9s ease both;
+}
+.hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--saffron-light); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(1.6)} }
+
+.hero-hindi {
+  font-family: 'Noto Serif Devanagari', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem); font-weight: 400;
+  color: rgba(232,196,104,0.85); letter-spacing: 1px; margin-bottom: 10px;
+  animation: fadeUp 0.9s 0.1s ease both;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.2rem, 7vw, 5.8rem);
+  font-weight: 700; line-height: 1.0;
+  color: var(--cream); letter-spacing: -1px;
+  animation: fadeUp 0.9s 0.15s ease both;
+}
+.hero-title em { font-style: italic; color: var(--saffron-light); }
+
+.hero-tagline {
+  font-size: 1.05rem; color: rgba(253,246,236,0.6);
+  font-weight: 300; margin: 20px 0 36px; line-height: 1.8;
+  animation: fadeUp 0.9s 0.25s ease both;
+}
+.hero-tagline strong { color: rgba(253,246,236,0.9); font-weight: 400; }
+
+.hero-btns {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  animation: fadeUp 0.9s 0.35s ease both;
+}
+
+.btn-gold {
+  padding: 14px 32px; border-radius: 50px;
+  background: linear-gradient(135deg, var(--gold), var(--saffron));
+  color: var(--brown); font-weight: 700; font-size: 0.88rem;
+  text-decoration: none; letter-spacing: 0.5px;
+  box-shadow: 0 6px 28px rgba(201,144,42,0.45);
+  transition: transform 0.25s, box-shadow 0.25s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-gold:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(201,144,42,0.5); }
+
+.btn-outline-cream {
+  padding: 14px 30px; border-radius: 50px;
+  background: transparent; color: var(--cream);
+  border: 1.5px solid rgba(253,246,236,0.3); text-decoration: none;
+  font-weight: 400; font-size: 0.88rem; letter-spacing: 0.5px;
+  transition: border-color 0.25s, background 0.25s, transform 0.25s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-outline-cream:hover { border-color: var(--gold-light); background: rgba(232,130,26,0.1); transform: translateY(-3px); }
+
+.hero-stats {
+  display: flex; gap: 40px; margin-top: 56px; flex-wrap: wrap;
+  animation: fadeUp 0.9s 0.45s ease both;
+}
+.hero-stat .num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.4rem; font-weight: 700; color: var(--gold-light); line-height: 1;
+}
+.hero-stat .lbl { font-size: 0.72rem; color: rgba(253,246,236,0.5); letter-spacing: 1px; text-transform: uppercase; margin-top: 3px; }
+
+.hero-right {
+  position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+  z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 16px;
+  animation: fadeInRight 1.2s 0.5s ease both;
+}
+.hero-dish-card {
+  background: rgba(253,246,236,0.08);
+  border: 1px solid rgba(201,144,42,0.25);
+  border-radius: 20px; padding: 20px 24px; width: 220px;
+  backdrop-filter: blur(12px); text-align: center;
+  transition: transform 0.3s;
+}
+.hero-dish-card:hover { transform: scale(1.04) translateY(-4px); }
+.dish-emoji { font-size: 2.6rem; display: block; margin-bottom: 8px; }
+.dish-name { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 600; color: var(--cream); }
+.dish-desc { font-size: 0.72rem; color: rgba(253,246,236,0.5); margin-top: 3px; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeInRight { from{opacity:0;transform:translate(40px,-50%)} to{opacity:1;transform:translate(0,-50%)} }
+
+/* ── DIVIDER ── */
+.divider {
+  text-align: center; padding: 14px 0;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--saffron), var(--gold), transparent);
+  height: 2px; position: relative;
+}
+.divider-icon {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  background: var(--cream); padding: 0 14px;
+  color: var(--gold); font-size: 1.2rem;
+}
+
+/* ── SECTION LAYOUT ── */
+section { padding: 88px 5%; }
+.section-label {
+  display: inline-block; font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--saffron); margin-bottom: 10px;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700; color: var(--maroon); letter-spacing: -0.5px; line-height: 1.15;
+  margin-bottom: 14px;
+}
+.section-sub { color: var(--text-light); font-size: 0.95rem; max-width: 500px; }
+.section-header { margin-bottom: 52px; }
+
+.ornament-line {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+}
+.ornament-line::before, .ornament-line::after {
+  content: ''; flex: 1; max-width: 60px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.ornament-line::after { background: linear-gradient(90deg, var(--gold), transparent); }
+.ornament-sym { color: var(--gold); font-size: 1rem; }
+
+/* ── ABOUT ── */
+#about { background: white; }
+.about-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 72px; align-items: center; }
+
+.about-visual {
+  position: relative;
+}
+.about-main-img {
+  width: 100%; border-radius: 24px; overflow: hidden;
+  background: linear-gradient(160deg, var(--maroon) 0%, var(--brown-mid) 50%, var(--saffron) 100%);
+  aspect-ratio: 4/5; display: flex; align-items: center; justify-content: center;
+  position: relative; box-shadow: var(--shadow-warm);
+}
+.about-main-img::before {
+  content: '';
+  position: absolute; inset: 0; border-radius: 24px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 5 Q35 20 50 20 Q35 25 40 40 Q30 30 20 40 Q25 25 10 20 Q25 20 30 5Z' fill='%23c9902a' opacity='0.08'/%3E%3C/svg%3E");
+  background-size: 60px 60px;
+}
+.about-img-content { position: relative; z-index: 1; text-align: center; padding: 40px; }
+.about-img-icon { font-size: 5rem; display: block; margin-bottom: 16px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4)); }
+.about-img-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 700; color: var(--cream);
+  letter-spacing: 1px;
+}
+.about-img-year { font-size: 0.78rem; color: var(--gold-light); letter-spacing: 3px; text-transform: uppercase; margin-top: 6px; }
+
+.about-badge-float {
+  position: absolute; bottom: -20px; right: -20px;
+  background: white; border-radius: 16px; padding: 16px 20px;
+  box-shadow: var(--shadow-gold); border: 1px solid var(--cream-deep);
+  display: flex; align-items: center; gap: 12px;
+}
+.abf-icon { font-size: 1.8rem; }
+.abf-text { font-size: 0.78rem; font-weight: 600; color: var(--maroon); line-height: 1.4; }
+.abf-text span { display: block; color: var(--text-light); font-weight: 400; }
+
+.about-text .section-title { color: var(--maroon); }
+.about-text p { color: var(--text-mid); margin-bottom: 16px; font-size: 0.95rem; }
+.about-hindi-quote {
+  font-family: 'Noto Serif Devanagari', serif;
+  font-size: 1.05rem; color: var(--saffron); font-style: italic;
+  border-left: 3px solid var(--gold); padding-left: 16px;
+  margin: 20px 0; line-height: 1.9;
+}
+.about-values { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+.about-value {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.85rem; font-weight: 500; color: var(--text-mid);
+}
+.av-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--saffron); flex-shrink: 0; }
+
+/* ── MENU ── */
+#menu { background: var(--cream); }
+.menu-tabs {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 40px;
+}
+.menu-tab {
+  padding: 9px 22px; border-radius: 40px; cursor: pointer; font-size: 0.82rem;
+  font-weight: 500; border: 1.5px solid var(--cream-deep); background: white;
+  color: var(--text-mid); transition: all 0.25s; letter-spacing: 0.3px;
+}
+.menu-tab.active, .menu-tab:hover {
+  background: var(--maroon); color: var(--gold-light); border-color: var(--maroon);
+}
+
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+.menu-card {
+  background: white; border-radius: var(--radius);
+  overflow: hidden; box-shadow: 0 2px 16px rgba(60,20,0,0.07);
+  border: 1px solid var(--cream-deep);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.menu-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-warm); }
+
+.menu-card-img {
+  height: 150px; display: flex; align-items: center; justify-content: center;
+  font-size: 3.5rem; position: relative; overflow: hidden;
+}
+.menu-card-body { padding: 18px 20px; }
+.menu-card-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; font-weight: 700; color: var(--maroon); margin-bottom: 4px;
+}
+.menu-card-hindi { font-family: 'Noto Serif Devanagari', serif; font-size: 0.78rem; color: var(--text-light); margin-bottom: 8px; }
+.menu-card-desc { font-size: 0.82rem; color: var(--text-light); line-height: 1.6; margin-bottom: 14px; }
+.menu-card-footer { display: flex; align-items: center; justify-content: space-between; }
+.menu-price { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; color: var(--saffron); }
+.menu-veg { display: flex; align-items: center; gap: 5px; font-size: 0.72rem; color: #2d7a2d; font-weight: 600; }
+.veg-dot { width: 10px; height: 10px; border-radius: 50%; background: #2d7a2d; border: 1.5px solid #2d7a2d; }
+
+/* ── SERVICES ── */
+#services { background: var(--maroon-deep); position: relative; overflow: hidden; }
+#services::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 10 L45 35 L70 40 L45 45 L40 70 L35 45 L10 40 L35 35 Z' fill='none' stroke='%23c9902a' stroke-width='0.5' opacity='0.15'/%3E%3C/svg%3E") repeat;
+  background-size: 80px 80px;
+}
+#services .section-title { color: var(--cream); }
+#services .section-label { color: var(--saffron-light); }
+#services .section-sub { color: rgba(253,246,236,0.6); }
+
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; position: relative; z-index: 1; }
+.service-card {
+  background: rgba(253,246,236,0.06); border: 1px solid rgba(201,144,42,0.2);
+  border-radius: var(--radius); padding: 34px 28px; text-align: center;
+  backdrop-filter: blur(8px); transition: background 0.3s, transform 0.3s, border-color 0.3s;
+}
+.service-card:hover { background: rgba(253,246,236,0.1); transform: translateY(-8px); border-color: rgba(201,144,42,0.5); }
+.service-icon { font-size: 2.8rem; display: block; margin-bottom: 18px; }
+.service-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 700; color: var(--cream); margin-bottom: 10px;
+}
+.service-desc { font-size: 0.83rem; color: rgba(253,246,236,0.55); line-height: 1.65; }
+
+/* ── GALLERY ── */
+#gallery { background: white; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 200px);
+  gap: 16px;
+}
+.gallery-item {
+  border-radius: 14px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3.8rem; cursor: pointer; position: relative;
+  transition: transform 0.3s;
+}
+.gallery-item:hover { transform: scale(1.03); }
+.gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+.gallery-item:nth-child(4) { grid-column: span 2; grid-row: span 1; }
+
+.gallery-item .g-label {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(60,20,0,0.85));
+  padding: 20px 16px 12px; font-size: 0.8rem; font-weight: 600;
+  color: var(--cream); letter-spacing: 0.5px; opacity: 0;
+  transition: opacity 0.3s;
+}
+.gallery-item:hover .g-label { opacity: 1; }
+
+/* ── REVIEWS ── */
+#reviews { background: var(--cream); }
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+.review-card {
+  background: white; border-radius: var(--radius); padding: 28px;
+  border: 1px solid var(--cream-deep); box-shadow: 0 2px 16px rgba(60,20,0,0.06);
+  transition: transform 0.3s, box-shadow 0.3s; position: relative;
+}
+.review-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-warm); }
+.review-card::before {
+  content: '"';
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5rem; color: var(--saffron-pale);
+  position: absolute; top: -8px; left: 18px; line-height: 1;
+  font-weight: 700;
+}
+.stars { color: var(--gold); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 14px; }
+.review-text { font-size: 0.9rem; color: var(--text-mid); line-height: 1.75; margin-bottom: 18px; font-style: italic; }
+.reviewer { display: flex; align-items: center; gap: 12px; }
+.reviewer-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; font-weight: 700; color: white; flex-shrink: 0;
+}
+.reviewer-name { font-weight: 600; font-size: 0.88rem; color: var(--maroon); }
+.reviewer-loc { font-size: 0.75rem; color: var(--text-light); }
+
+/* ── RESERVATION ── */
+#reservation {
+  background: linear-gradient(135deg, var(--cream-dark) 0%, var(--saffron-pale) 50%, var(--cream-dark) 100%);
+  position: relative; overflow: hidden;
+}
+#reservation::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Ccircle cx='50' cy='50' r='45' fill='none' stroke='%23c9902a' stroke-width='0.4' opacity='0.2'/%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%23c9902a' stroke-width='0.3' opacity='0.15'/%3E%3C/svg%3E");
+  background-size: 100px 100px;
+}
+
+.res-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: start; }
+.res-info { position: relative; z-index: 1; }
+.res-info .section-title { color: var(--maroon); }
+.res-info p { color: var(--text-mid); font-size: 0.92rem; margin-bottom: 28px; }
+.res-features { display: flex; flex-direction: column; gap: 14px; }
+.res-feat {
+  display: flex; align-items: center; gap: 14px;
+  background: white; border-radius: 12px; padding: 14px 18px;
+  box-shadow: 0 2px 12px rgba(60,20,0,0.07);
+}
+.res-feat-icon { font-size: 1.4rem; }
+.res-feat-text { font-size: 0.85rem; font-weight: 500; color: var(--text-mid); }
+.res-feat-text strong { color: var(--maroon); display: block; }
+
+.res-form {
+  background: white; border-radius: 20px; padding: 36px;
+  box-shadow: var(--shadow-warm); position: relative; z-index: 1;
+  border: 1px solid var(--cream-deep);
+}
+.res-form h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 700; color: var(--maroon); margin-bottom: 24px;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.form-group { margin-bottom: 14px; }
+.form-group label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-mid); margin-bottom: 6px; letter-spacing: 0.5px; text-transform: uppercase; }
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: 12px 14px; border-radius: 10px;
+  border: 1.5px solid var(--cream-deep); background: var(--cream);
+  font-family: 'Poppins', sans-serif; font-size: 0.88rem; color: var(--text-dark);
+  outline: none; transition: border-color 0.25s, background 0.25s;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--saffron); background: white;
+}
+.btn-reserve {
+  width: 100%; padding: 14px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--maroon), var(--maroon-light));
+  color: var(--gold-light); font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem; font-weight: 700; border: none; cursor: pointer;
+  letter-spacing: 0.5px; transition: transform 0.25s, box-shadow 0.25s;
+  box-shadow: 0 6px 24px rgba(90,18,18,0.35); margin-top: 6px;
+}
+.btn-reserve:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(90,18,18,0.4); }
+
+/* ── CONTACT ── */
+#contact { background: white; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+
+.contact-info .section-title { color: var(--maroon); }
+.contact-info p { color: var(--text-mid); font-size: 0.9rem; margin-bottom: 28px; }
+
+.contact-item {
+  display: flex; align-items: flex-start; gap: 16px;
+  background: var(--cream); border-radius: 14px; padding: 18px 22px;
+  margin-bottom: 14px; border: 1px solid var(--cream-deep);
+  transition: background 0.25s;
+}
+.contact-item:hover { background: var(--saffron-pale); }
+.contact-item-icon {
+  width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--maroon), var(--maroon-light));
+  display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+}
+.ci-label { font-size: 0.72rem; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; }
+.ci-val { font-size: 0.9rem; font-weight: 500; color: var(--text-dark); }
+
+.social-links { display: flex; gap: 10px; margin-top: 24px; }
+.soc-link {
+  width: 46px; height: 46px; border-radius: 12px;
+  background: var(--cream); border: 1.5px solid var(--cream-deep);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; text-decoration: none;
+  transition: background 0.25s, transform 0.25s, border-color 0.25s;
+}
+.soc-link:hover { background: var(--maroon); border-color: var(--maroon); transform: translateY(-4px); }
+
+.map-embed {
+  border-radius: 20px; overflow: hidden;
+  background: linear-gradient(135deg, var(--cream-dark), var(--saffron-pale));
+  aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center;
+  border: 2px solid var(--cream-deep); box-shadow: var(--shadow-warm);
+  position: relative; flex-direction: column; gap: 16px;
+}
+.map-pin { font-size: 3.5rem; }
+.map-placeholder-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; color: var(--maroon); font-weight: 600;
+}
+.map-address { font-size: 0.82rem; color: var(--text-light); text-align: center; max-width: 220px; }
+.map-hours {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: rgba(124,29,29,0.92); padding: 16px 20px;
+  backdrop-filter: blur(8px);
+}
+.map-hours-row { display: flex; justify-content: space-between; margin-bottom: 4px; }
+.map-hours-label { font-size: 0.75rem; color: var(--gold-light); font-weight: 600; }
+.map-hours-val { font-size: 0.75rem; color: var(--cream); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--brown);
+  position: relative; overflow: hidden;
+}
+footer::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--maroon), var(--gold), var(--saffron), var(--gold), var(--maroon));
+}
+.footer-main {
+  padding: 56px 5% 36px;
+  display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 48px;
+}
+.footer-brand { color: var(--cream); }
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem; font-weight: 700; color: var(--gold-light); margin-bottom: 6px;
+}
+.footer-tagline {
+  font-family: 'Noto Serif Devanagari', serif;
+  font-size: 0.88rem; color: rgba(253,246,236,0.55); margin-bottom: 18px;
+}
+.footer-brand p { font-size: 0.82rem; color: rgba(253,246,236,0.5); line-height: 1.75; }
+
+.footer-col h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-weight: 700; color: var(--gold-light); margin-bottom: 18px;
+  padding-bottom: 10px; border-bottom: 1px solid rgba(201,144,42,0.2);
+}
+.footer-col a { display: block; color: rgba(253,246,236,0.55); text-decoration: none; font-size: 0.82rem; margin-bottom: 10px; transition: color 0.2s; }
+.footer-col a:hover { color: var(--saffron-light); }
+.footer-col p { font-size: 0.82rem; color: rgba(253,246,236,0.55); line-height: 1.75; }
+
+.footer-bottom {
+  padding: 20px 5%; border-top: 1px solid rgba(255,255,255,0.06);
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+.footer-copy { font-size: 0.78rem; color: rgba(253,246,236,0.3); }
+.footer-bottom-links { display: flex; gap: 20px; }
+.footer-bottom-links a { font-size: 0.78rem; color: rgba(253,246,236,0.3); text-decoration: none; transition: color 0.2s; }
+.footer-bottom-links a:hover { color: var(--saffron-light); }
+
+/* ── REVEAL ── */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── MOBILE ── */
+@media (max-width: 1000px) {
+  .hero-right { display: none; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-main-img { max-width: 400px; margin: 0 auto; }
+  .res-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-main { grid-template-columns: 1fr 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+  .gallery-item:nth-child(1), .gallery-item:nth-child(4) { grid-column: span 1; }
+}
+@media (max-width: 700px) {
+  nav { padding: 0 4%; }
+  .nav-links, .nav-cta { display: none; }
+  .nav-toggle { display: flex; }
+  section { padding: 64px 4%; }
+  .hero-stats { gap: 20px; }
+  .footer-main { grid-template-columns: 1fr; gap: 32px; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .hero-btns { flex-direction: column; }
+  .btn-gold, .btn-outline-cream { text-align: center; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+  <a href="#" class="nav-brand">
+    <div class="nav-brand-icon">🪔</div>
+    <div>
+      <span class="nav-brand-text">VK HAVEN</span>
+      <span class="nav-brand-sub">Pure Veg · Since 2008</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#reservation" class="nav-cta">Table Booking</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About Us</a>
+  <a href="#menu" onclick="closeMobile()">Our Menu</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#gallery" onclick="closeMobile()">Gallery</a>
+  <a href="#reviews" onclick="closeMobile()">Reviews</a>
+  <a href="#reservation" onclick="closeMobile()">Book a Table</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-ornament-2"></div>
+  <div class="hero-paisley hp1">🌸</div>
+  <div class="hero-paisley hp2">✦</div>
+  <div class="hero-paisley hp3">❋</div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      100% Pure Vegetarian · शुद्ध शाकाहारी
+    </div>
+    <div class="hero-hindi">स्वाद में परंपरा, प्रेम में भोजन</div>
+    <h1 class="hero-title">
+      Welcome to<br><em>VK HAVEN</em>
+    </h1>
+    <p class="hero-tagline">
+      <strong>Ghar jaisa khana, dil se banaya</strong> — Home-style cooking<br>
+      crafted with love, spices, and generations of tradition.
+    </p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-gold">🍽️ View Our Menu</a>
+      <a href="#reservation" class="btn-outline-cream">📅 Book a Table</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num">15+</div>
+        <div class="lbl">Years of Taste</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">200+</div>
+        <div class="lbl">Dishes Served</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">50K+</div>
+        <div class="lbl">Happy Guests</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-dish-card">
+      <span class="dish-emoji">🍛</span>
+      <div class="dish-name">Dal Makhani</div>
+      <div class="dish-desc">Slow-cooked overnight • Chef's Special</div>
+    </div>
+    <div class="hero-dish-card">
+      <span class="dish-emoji">🥘</span>
+      <div class="dish-name">Paneer Tikka</div>
+      <div class="dish-desc">Tandoor-charred • Mint Chutney</div>
+    </div>
+    <div class="hero-dish-card">
+      <span class="dish-emoji">🍵</span>
+      <div class="dish-name">Masala Chai</div>
+      <div class="dish-desc">Adrak & Elaichi • Brewed Fresh</div>
+    </div>
+  </div>
+</section>
+
+<div style="height:2px;background:linear-gradient(90deg,var(--maroon),var(--gold),var(--saffron),var(--gold),var(--maroon));"></div>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about-grid reveal">
+    <div class="about-visual">
+      <div class="about-main-img">
+        <div class="about-img-content">
+          <span class="about-img-icon">🪔</span>
+          <div class="about-img-title">VK HAVEN</div>
+          <div class="about-img-year">Est. 2008 · Pure Vegetarian</div>
+        </div>
+      </div>
+      <div class="about-badge-float">
+        <span class="abf-icon">🏆</span>
+        <div class="abf-text">
+          Best Veg Restaurant
+          <span>City Food Awards 2023</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="ornament-line"><span class="ornament-sym">✦</span></div>
+      <div class="section-label">Hamari Kahani · Our Story</div>
+      <h2 class="section-title">Traditions Served<br>on Every Plate</h2>
+      <div class="about-hindi-quote">
+        "जहाँ प्रेम से बना भोजन परोसा जाए, वही सच्चा हेवन है।"<br>
+        <small style="font-family:'Poppins',sans-serif;font-size:0.75rem;color:var(--text-light);">Where food is made with love, that is the true haven.</small>
+      </div>
+      <p>Since 2008, VK HAVEN has been a beloved gathering place for families, friends, and food lovers across the city. Born from the dream of bringing authentic Indian vegetarian cuisine to every table, we blend age-old recipes with a warm, welcoming atmosphere.</p>
+      <p>Every dish at VK HAVEN tells a story — from the slow-simmered dals to the freshly ground masalas. Our kitchen is guided by the philosophy that good food heals the soul and unites families.</p>
+      <div class="about-values">
+        <div class="about-value"><span class="av-dot"></span>Farm-fresh Ingredients</div>
+        <div class="about-value"><span class="av-dot"></span>No Onion-Garlic Options</div>
+        <div class="about-value"><span class="av-dot"></span>Traditional Recipes</div>
+        <div class="about-value"><span class="av-dot"></span>Jain-Friendly Menu</div>
+        <div class="about-value"><span class="av-dot"></span>Hygienic Kitchen</div>
+        <div class="about-value"><span class="av-dot"></span>Family Ambience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MENU ── -->
+<section id="menu">
+  <div class="section-header reveal">
+    <div class="ornament-line"><span class="ornament-sym">✦</span></div>
+    <div class="section-label">Khana Khazana · Our Menu</div>
+    <h2 class="section-title">Flavours of India,<br>Pure & Divine</h2>
+    <p class="section-sub">From North Indian gravies to South Indian delights — every bite is a celebration.</p>
+  </div>
+  <div class="menu-tabs reveal" id="menuTabs">
+    <div class="menu-tab active" data-cat="all">Sabhi Dishes</div>
+    <div class="menu-tab" data-cat="main">Main Course</div>
+    <div class="menu-tab" data-cat="starter">Starters</div>
+    <div class="menu-tab" data-cat="bread">Breads</div>
+    <div class="menu-tab" data-cat="rice">Rice & Biryani</div>
+    <div class="menu-tab" data-cat="beverage">Beverages</div>
+    <div class="menu-tab" data-cat="dessert">Mithaas</div>
+  </div>
+  <div class="menu-grid reveal" id="menuGrid"></div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="section-header reveal" style="position:relative;z-index:1;">
+    <div class="ornament-line" style="justify-content:flex-start;"><span class="ornament-sym" style="color:var(--gold);">✦</span></div>
+    <div class="section-label">Hamare Services</div>
+    <h2 class="section-title">We Serve You,<br>Every Way</h2>
+    <p class="section-sub">Dine in our cozy space or let us bring the flavours of VK HAVEN to you.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="service-icon">🪑</span>
+      <div class="service-title">Dine-In</div>
+      <p class="service-desc">Experience the warm ambience of VK HAVEN. Enjoy traditional décor, live music evenings, and authentic flavours in a cozy family setting. <strong style="color:var(--gold-light);">Seats 120 guests.</strong></p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🛍️</span>
+      <div class="service-title">Takeaway</div>
+      <p class="service-desc">Ghar le jaiye hamare haath ka khana! Order ahead and pick up fresh, hot food packed with love. Available all day — no waiting required.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🎊</span>
+      <div class="service-title">Catering</div>
+      <p class="service-desc">Shaadi ho ya puja, birthday ho ya corporate — let VK HAVEN handle the food for your special events with customised menus and professional service.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🛵</span>
+      <div class="service-title">Home Delivery</div>
+      <p class="service-desc">Ghar baithe khao, maza uthao! Fast, hygienic delivery right to your doorstep. Available on Swiggy, Zomato, and our own app.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section id="gallery">
+  <div class="section-header reveal">
+    <div class="ornament-line"><span class="ornament-sym">✦</span></div>
+    <div class="section-label">Khane Ki Duniya · Gallery</div>
+    <h2 class="section-title">A Feast for the<br>Eyes & Soul</h2>
+    <p class="section-sub">Photographs of our food tell a thousand flavours.</p>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item" style="background:linear-gradient(135deg,#7c1d1d,#c9902a); font-size:4rem;">
+      🍛<div class="g-label">Dal Makhani Special</div>
+    </div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#4a1e0a,#8b5e3c);">
+      🥘<div class="g-label">Paneer Tikka Masala</div>
+    </div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#0d4a1e,#2d7a2d);">
+      🥗<div class="g-label">Garden Fresh Salad</div>
+    </div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#3d1f00,#c9902a);">
+      🫓<div class="g-label">Tandoori Naan Selection</div>
+    </div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#1a0a00,#5c3010);">
+      🍵<div class="g-label">Authentic Masala Chai</div>
+    </div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#7c1d1d,#f5a93b);">
+      🍮<div class="g-label">Gulab Jamun & Rabri</div>
+    </div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#3d0a0a,#a02828);">
+      🍚<div class="g-label">Veg Dum Biryani</div>
+    </div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#1a0a3d,#5a1880);">
+      🧆<div class="g-label">Hara Bhara Kabab</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── REVIEWS ── -->
+<section id="reviews">
+  <div class="section-header reveal">
+    <div class="ornament-line"><span class="ornament-sym">✦</span></div>
+    <div class="section-label">Log Kya Kehte Hain · Reviews</div>
+    <h2 class="section-title">Dil Se Feedback,<br>Dil Se Shukriya</h2>
+    <p class="section-sub">Our happiest customers speak louder than words.</p>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"VK HAVEN reminds me of my nani's kitchen. The dal tadka is unmatched — perfectly balanced spices, fresh ghee, and that authentic smoky flavour. This is our family's go-to place for every celebration!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:linear-gradient(135deg,var(--maroon),var(--saffron));">P</div>
+        <div>
+          <div class="reviewer-name">Priya Sharma</div>
+          <div class="reviewer-loc">📍 Jaipur · Regular Guest since 2016</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Bahut hi sundar jagah hai yeh! The ambience is so warm and the food is so pure. We ordered the full thali and it was an absolute feast. The gulab jamun at the end — perfection! Will return every month!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:linear-gradient(135deg,#2d7a2d,#4caf50);">R</div>
+        <div>
+          <div class="reviewer-name">Rajesh Agarwal</div>
+          <div class="reviewer-loc">📍 Delhi · Food Blogger</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"We booked VK HAVEN for our son's annaprashan ceremony catering. The team was so professional, the food was divine, and our guests couldn't stop praising. Highly recommend for all events!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:linear-gradient(135deg,#0d47a1,#1976d2);">S</div>
+        <div>
+          <div class="reviewer-name">Sunita & Vikram Joshi</div>
+          <div class="reviewer-loc">📍 Agra · Catering Client</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"The masala chai here is something else — it's like a hug in a cup! And the poha chivda is so light and crispy. Perfect cafe vibes for morning chai pe charcha with friends. VK HAVEN is simply the best!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:linear-gradient(135deg,var(--orange),#ff8f00);">A</div>
+        <div>
+          <div class="reviewer-name">Ananya Mehta</div>
+          <div class="reviewer-loc">📍 Pune · Cafe Enthusiast</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── RESERVATION ── -->
+<section id="reservation">
+  <div class="res-grid">
+    <div class="res-info reveal">
+      <div class="ornament-line"><span class="ornament-sym">✦</span></div>
+      <div class="section-label">Table Booking</div>
+      <h2 class="section-title">Reserve Your<br>Special Seat</h2>
+      <p>Aapke liye hamesha khaas jagah reserved hai at VK HAVEN. Book your table in advance for a guaranteed cozy dining experience.</p>
+      <div class="res-features">
+        <div class="res-feat">
+          <span class="res-feat-icon">🕐</span>
+          <div class="res-feat-text">
+            <strong>Opening Hours</strong>
+            Mon–Sun: 7:30 AM – 11:00 PM
+          </div>
+        </div>
+        <div class="res-feat">
+          <span class="res-feat-icon">🪑</span>
+          <div class="res-feat-text">
+            <strong>Seating Capacity</strong>
+            Indoor 80 · Outdoor 40 · Private 20
+          </div>
+        </div>
+        <div class="res-feat">
+          <span class="res-feat-icon">🎊</span>
+          <div class="res-feat-text">
+            <strong>Private Events</strong>
+            Birthday, Kitty Party, Anniversaries
+          </div>
+        </div>
+        <div class="res-feat">
+          <span class="res-feat-icon">📞</span>
+          <div class="res-feat-text">
+            <strong>Call to Book</strong>
+            +91 98765 43210
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="res-form reveal">
+      <h3>🍽️ Book Your Table</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name *</label>
+          <input type="text" placeholder="Ramesh Kumar">
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" placeholder="+91 98765 43210">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date *</label>
+          <input type="date">
+        </div>
+        <div class="form-group">
+          <label>Time *</label>
+          <input type="time">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Number of Guests</label>
+          <select>
+            <option>1–2 Guests</option>
+            <option>3–4 Guests</option>
+            <option>5–6 Guests</option>
+            <option>7–10 Guests</option>
+            <option>Large Group (10+)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Seating Preference</label>
+          <select>
+            <option>Indoor AC</option>
+            <option>Outdoor Garden</option>
+            <option>Private Room</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Special Requests</label>
+        <textarea rows="3" placeholder="Birthday decoration, Jain food, wheelchair access..."></textarea>
+      </div>
+      <button class="btn-reserve" id="reserveBtn">🪔 Confirm Reservation</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="ornament-line"><span class="ornament-sym">✦</span></div>
+      <div class="section-label">Hamare Baare Mein</div>
+      <h2 class="section-title">Find Us,<br>Connect With Us</h2>
+      <p>Hamara dwar hamesha khula hai aapke liye. Come visit us or reach out — we love hearing from our VK family!</p>
+
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <div>
+          <div class="ci-label">Address</div>
+          <div class="ci-val">VK HAVEN, Gyanpur,<br>Near HARIHARNATH Mandir,Bhadohi,<br>Varanasi – 221406, Uttar Pradesh</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📞</div>
+        <div>
+          <div class="ci-label">Phone</div>
+          <div class="ci-val">+91 98765 43210 &nbsp;|&nbsp; +91 91234 56789</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📧</div>
+        <div>
+          <div class="ci-label">Email</div>
+          <div class="ci-val">namaste@vkhaven.in</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">⏰</div>
+        <div>
+          <div class="ci-label">Timings</div>
+          <div class="ci-val">Daily 7:30 AM – 11:00 PM<br><span style="color:var(--text-light);font-size:0.8rem;">Breakfast starts at 7:30 AM · Kitchen closes 10:30 PM</span></div>
+        </div>
+      </div>
+
+      <div class="social-links">
+        <a href="#" class="soc-link" title="Instagram">📸</a>
+        <a href="#" class="soc-link" title="Facebook">👥</a>
+        <a href="#" class="soc-link" title="WhatsApp">💬</a>
+        <a href="#" class="soc-link" title="YouTube">▶️</a>
+        <a href="#" class="soc-link" title="Zomato">🍴</a>
+      </div>
+    </div>
+
+    <div class="map-embed reveal">
+      <span class="map-pin">📍</span>
+      <div class="map-placeholder-text">VK HAVEN</div>
+      <div class="map-address">GYANPUR, Near HARIHARNATH Mandir, Bhadohi Nagar Palika, Varanasi, Uttar Pradesh 221407</div>
+      <div class="map-hours">
+        <div class="map-hours-row">
+          <span class="map-hours-label">Breakfast & Chai</span>
+          <span class="map-hours-val">7:30 AM – 11:00 AM</span>
+        </div>
+        <div class="map-hours-row">
+          <span class="map-hours-label">Lunch Thali</span>
+          <span class="map-hours-val">12:00 PM – 3:30 PM</span>
+        </div>
+        <div class="map-hours-row">
+          <span class="map-hours-label">Snacks & Chai</span>
+          <span class="map-hours-val">4:00 PM – 7:00 PM</span>
+        </div>
+        <div class="map-hours-row">
+          <span class="map-hours-label">Dinner</span>
+          <span class="map-hours-val">7:30 PM – 11:00 PM</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="footer-logo">🪔 VK HAVEN</div>
+      <div class="footer-tagline">शुद्ध शाकाहारी · Pure Vegetarian Since 2008</div>
+      <p>VK HAVEN is more than a restaurant — it's a home away from home. We serve food made with pure ingredients, ancient recipes, and undying love. Aayiye, khayiye, muskurayiye.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#about">About Us</a>
+      <a href="#menu">Our Menu</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#reservation">Book a Table</a>
+      <a href="#contact">Contact Us</a>
+    </div>
+    <div class="footer-col">
+      <h4>Our Menu</h4>
+      <a href="#">North Indian Curries</a>
+      <a href="#">South Indian Specials</a>
+      <a href="#">Tandoor Items</a>
+      <a href="#">Chaats & Snacks</a>
+      <a href="#">Beverages & Chai</a>
+      <a href="#">Mithai & Desserts</a>
+      <a href="#">Jain-Friendly Options</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact
+      </h4>
+      <p>Vinit Dixit</p>
+      <p>📍 GYANPUR, BHADOHI, VARANASI 221407</p><br>
+      <p>📞 +91 98765 43210</p><br>
+      <p>📧 namaste@vkhaven.in</p><br>
+      <p>⏰ Daily: 7:30 AM – 11:00 PM</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 VK HAVEN. All rights reserved. Made with ❤️ & Masala.</div>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">FSSAI Certified</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', scrollY > 40); });
+
+// Mobile menu
+const toggle = document.getElementById('navToggle');
+const mMenu = document.getElementById('mobileMenu');
+toggle.addEventListener('click', () => mMenu.classList.toggle('open'));
+function closeMobile() { mMenu.classList.remove('open'); }
+
+// Menu data
+const dishes = [
+  { name:'Dal Makhani', hindi:'दाल मखनी', desc:'Slow-cooked black lentils in rich tomato-butter gravy, simmered overnight.', price:'₹220', cat:'main', emoji:'🍛', bg:'linear-gradient(135deg,#7c1d1d,#c9902a)' },
+  { name:'Paneer Tikka Masala', hindi:'पनीर टिक्का मसाला', desc:'Tandoor-charred cottage cheese in creamy cashew tomato gravy.', price:'₹280', cat:'main', emoji:'🥘', bg:'linear-gradient(135deg,#4a1e0a,#c9902a)' },
+  { name:'Palak Paneer', hindi:'पालक पनीर', desc:'Fresh spinach purée with soft paneer cubes, mildly spiced.', price:'₹240', cat:'main', emoji:'🟢', bg:'linear-gradient(135deg,#0d4a1e,#2d7a2d)' },
+  { name:'Hara Bhara Kabab', hindi:'हरा भरा कबाब', desc:'Crispy spinach and pea patties with green chutney.', price:'₹180', cat:'starter', emoji:'🧆', bg:'linear-gradient(135deg,#1a3a0a,#4a8c1e)' },
+  { name:'Veg Seekh Kabab', hindi:'वेज सीख कबाब', desc:'Spiced mixed vegetable kabab skewers from the tandoor.', price:'₹200', cat:'starter', emoji:'🍢', bg:'linear-gradient(135deg,#3d1a00,#a05000)' },
+  { name:'Tandoori Roti', hindi:'तंदूरी रोटी', desc:'Whole wheat bread baked fresh in clay tandoor oven.', price:'₹30', cat:'bread', emoji:'🫓', bg:'linear-gradient(135deg,#5c2a00,#c97820)' },
+  { name:'Butter Naan', hindi:'बटर नान', desc:'Soft leavened bread slathered with pure cow butter.', price:'₹50', cat:'bread', emoji:'🥖', bg:'linear-gradient(135deg,#3d2000,#a06020)' },
+  { name:'Veg Dum Biryani', hindi:'वेज दम बिरयानी', desc:'Aromatic basmati rice layered with seasonal vegetables & saffron.', price:'₹260', cat:'rice', emoji:'🍚', bg:'linear-gradient(135deg,#3d1a0a,#c9902a)' },
+  { name:'Jeera Rice', hindi:'जीरा राइस', desc:'Fragrant basmati tempered with cumin seeds and desi ghee.', price:'₹120', cat:'rice', emoji:'🍙', bg:'linear-gradient(135deg,#1a1a00,#8c8c00)' },
+  { name:'Masala Chai', hindi:'मसाला चाय', desc:'Adrak, elaichi, and tulsi brewed to perfection. Ghar wali chai!', price:'₹40', cat:'beverage', emoji:'🍵', bg:'linear-gradient(135deg,#3d1a00,#8c5000)' },
+  { name:'Mango Lassi', hindi:'आम की लस्सी', desc:'Thick Alphonso mango blended with homemade dahi and mishri.', price:'₹90', cat:'beverage', emoji:'🥭', bg:'linear-gradient(135deg,#4a2200,#f5a93b)' },
+  { name:'Gulab Jamun', hindi:'गुलाब जामुन', desc:'Soft khoya dumplings soaked in rose-cardamom syrup. Served hot.', price:'₹80', cat:'dessert', emoji:'🍮', bg:'linear-gradient(135deg,#7c1d1d,#f5a93b)' },
+  { name:'Kheer', hindi:'चावल की खीर', desc:'Slow-cooked rice pudding with saffron, dry fruits, and rose water.', price:'₹100', cat:'dessert', emoji:'🥣', bg:'linear-gradient(135deg,#3a1f00,#c9902a)' },
+];
+
+function renderMenu(cat) {
+  const grid = document.getElementById('menuGrid');
+  const filtered = cat === 'all' ? dishes : dishes.filter(d => d.cat === cat);
+  grid.innerHTML = filtered.map(d => `
+    <div class="menu-card">
+      <div class="menu-card-img" style="background:${d.bg};">${d.emoji}</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">${d.name}</div>
+        <div class="menu-card-hindi">${d.hindi}</div>
+        <div class="menu-card-desc">${d.desc}</div>
+        <div class="menu-card-footer">
+          <div class="menu-price">${d.price}</div>
+          <div class="menu-veg"><span class="veg-dot"></span>Pure Veg</div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+renderMenu('all');
+
+document.getElementById('menuTabs').addEventListener('click', e => {
+  if (!e.target.classList.contains('menu-tab')) return;
+  document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+  e.target.classList.add('active');
+  renderMenu(e.target.dataset.cat);
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(r => io.observe(r));
+
+// Reserve button
+document.getElementById('reserveBtn').addEventListener('click', function() {
+  this.textContent = '✅ Reservation Confirmed! We\'ll call you soon.';
+  this.style.background = 'linear-gradient(135deg,#2d7a2d,#4caf50)';
+  setTimeout(() => {
+    this.textContent = '🪔 Confirm Reservation';
+    this.style.background = '';
+  }, 4000);
+});
+</script>
+</body>
+</html>
